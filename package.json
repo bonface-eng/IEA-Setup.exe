@@ -7,6 +7,7 @@
     "app"
   ],
   "scripts": {
+    "dev": "node scripts/dev-server.mjs",
     "build": "npm run --workspace=app build",
     "package": "npm run --workspace=app package",
     "install": "npm run --workspace=app install",
