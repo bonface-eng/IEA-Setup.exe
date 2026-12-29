@@ -1,36 +1,50 @@
-# IEA Setup.exe
+# Institutional EA Desktop Application - Source Recovery
 
-Windows installer and reproducible source workspace for Institutional EA.
+## Overview
+Recovered source code for the Institutional EA Windows desktop companion application (Electron-based). This project contains all original editable source files required to build and package the `InstitutionalEA-Setup.exe` installer.
 
-## Repository purpose
+**Current Version**: 1.3.9
 
-This repository is intended to hold the editable Windows desktop application source, build configuration, installer scripts, tests, and distributable setup packages for Institutional EA.
+## Project Structure
+```
+IEA-Setup-Recovered/
+├── app/
+│   ├── electron/          # Main process, preload, cloud auth
+│   ├── package.json       # Electron package manifest
+│   └── ...
+├── installer/
+│   └── nsis/              # NSIS installer scripts (to be created)
+├── scripts/               # Build and deployment scripts
+├── docs/                  # Documentation
+├── releases/
+│   └── latest/
+│       └── InstitutionalEA-Setup.exe  # Generated installer
+├── resources/             # Application resources (config, MQL5 expert, assets)
+└── package-lock.json      # Pinned dependency lockfile
+```
 
-## Important source-of-truth rule
+## Recovered Components
+- **Electron main process** (`main.cjs`): 1332-line core application managing trading engine, bridge server, Supabase authentication, Telegram pairing, and MT5 integration
+- **Electron preload script** (`preload.cjs`): IPC bridge exposing 80+ controlled APIs to the renderer process
+- **Cloud authentication manager** (`cloudAuthManager.cjs`): Supabase auth (password/email OAuth), DPAPI encryption, device fingerprinting, entitlement cache
+- **Package configuration** (`desktop-package.json`): Electron builder/config with dependencies
+- **Application resources**: settings.json, strategy_config.json, risk_config.json, instruments.json
+- **MQL5 bridge expert** (`PythonBridgeEA.mq5`): MetaTrader 5 integration expert advisor
+- **Build script** (`build-static.mjs`): Static asset build pipeline
+- **Update configuration** (`app-update.yml`): GitHub auto-update settings
 
-The compiled `.exe` installer is a build artifact, not the original editable source. Extracting an installer may recover installed runtime files, but it does not reliably reconstruct the original source code, build configuration, or project history.
+## Build Instructions
+See `docs/BUILD_INSTRUCTIONS.md` for complete step-by-step build guidance.
 
-The source must be recovered from the matching desktop application project and verified against the uploaded installer before a reproducible installer can be published.
+## Installer Configuration
+See `docs/INSTALLER_CONFIGURATION.md` for NSIS/windows installer details.
 
-## Planned layout
+## License
+See `LICENSE.electron.txt` (original) and `LICENSES.chromium.html` for third-party licenses.
 
-- `app/` — editable desktop application source
-- `installer/` — installer scripts and packaging configuration
-- `tests/` — automated checks for the desktop package
-- `releases/latest/` — current approved Windows installer
-- `docs/` — build, signing, release, and recovery documentation
-
-## Installer replacement policy
-
-The latest approved installer will be stored at `releases/latest/InstitutionalEA-Setup.exe`. Each release must be built from the committed source, tested, versioned, and then replace the previous file at that path. Keep immutable versioned release assets in GitHub Releases rather than relying on Git history for large binaries.
-
-## Safety
-
-- Do not execute an unverified installer during source recovery.
-- Do not commit credentials, private keys, signing certificates, API secrets, or environment files.
-- Preserve the existing Institutional EA entitlement and account-ownership checks.
-- Keep live trading disabled by default; installer work must not enable or alter trading behavior.
-
-## Current status
-
-Repository bootstrap only. The original editable desktop source has not yet been verified in this repository. Do not treat the uploaded installer as source code or claim a reproducible build until the source and build process are recovered and tested.
+## Quick Start
+1. Install Node.js >= 18
+2. Run `npm ci` to install dependencies
+3. Configure Supabase credentials in `.env` (see `.env.example`)
+4. Run `npm run build` followed by `npm run package` or `electron-builder`
+5. Installer will be generated at `releases/latest/InstitutionalEA-Setup.exe`

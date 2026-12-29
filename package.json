@@ -1,0 +1,33 @@
+{
+  "name": "iea-setup",
+  "version": "1.3.9",
+  "description": "Institutional EA - Recovered desktop application source and packaging configuration",
+  "private": true,
+  "workspaces": [
+    "app"
+  ],
+  "scripts": {
+    "build": "npm run --workspace=app build",
+    "package": "npm run --workspace=app package",
+    "install": "npm run --workspace=app install",
+    "test": "npm run --workspace=app test",
+    "build-static": "node scripts/build-static.mjs",
+    "electron:build": "cross-env NODE_ENV=production npx electron-builder build",
+    "electron:install": "cross-env NODE_ENV=production npx electron-builder install",
+    "release": "npm run build && npm run package && npm run git:push",
+    "git:push": "git add . && git commit -m 'chore: build artifacts' && git push origin main"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "electron",
+    "desktop",
+    "trading",
+    "mt5",
+    "supabase",
+    "institutional-ea"
+  ],
+  "author": "Institutional EA",
+  "license": "MIT"
+}
