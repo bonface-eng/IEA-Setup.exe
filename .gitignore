@@ -1,0 +1,26 @@
+# Node / desktop build output
+node_modules/
+dist/
+out/
+build/
+release/
+*.log
+*.tmp
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.key
+*.crt
+
+# Windows / editor noise
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+
+# Large installer binaries should normally be attached to GitHub Releases
