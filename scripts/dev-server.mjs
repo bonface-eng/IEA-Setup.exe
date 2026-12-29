@@ -45,7 +45,7 @@ const server = http.createServer((req, res) => {
     return res.end("Bad Request");
   }
 
-  const relativePath = pathname.replace(/^\\/+/, "");
+  const relativePath = pathname.startsWith("/") ? pathname.slice(1) : pathname;
   let target = path.resolve(siteRoot, relativePath || "index.html");
   if (target !== siteRoot && !target.startsWith(siteRoot + path.sep)) {
     res.writeHead(403);
