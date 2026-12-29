@@ -1,0 +1,651 @@
+/* Institutional EA dashboard theme bridge.
+   The public landing-page palette is the single source of truth for both themes.
+   The React dashboard keeps its existing semantic tokens; this maps them to the
+   shared shell tokens without changing application state or data behaviour. */
+
+html.dark,
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --iea-bg-canvas: var(--iea-shell-bg);
+  --iea-bg-titlebar: var(--iea-shell-header-bg);
+  --iea-surface-panel: var(--iea-shell-bg);
+  --iea-surface-panel-grad: none;
+  --iea-surface-card: var(--iea-shell-card);
+  --iea-surface-card-alt: var(--iea-shell-card-alt);
+  --iea-surface-inset: var(--iea-shell-input-bg);
+  --iea-surface-elevated: #121212;
+  --iea-surface-active: #1c1c1c;
+  --iea-card-shadow: none;
+  --iea-hover-bg: rgba(255, 255, 255, 0.04);
+  --iea-table-header: var(--iea-shell-card);
+  --iea-table-row-hover: #141414;
+  --iea-table-row-stripe: rgba(255, 255, 255, 0.015);
+  --iea-border-subtle: var(--iea-shell-border);
+  --iea-border-default: var(--iea-shell-border);
+  --iea-border-strong: var(--iea-shell-border-strong);
+  --iea-border-divider: var(--iea-shell-border);
+  --iea-sidebar-bg: var(--iea-shell-header-bg);
+  --iea-sidebar-rail-bg: var(--iea-shell-header-bg);
+  --iea-sidebar-border: var(--iea-shell-border);
+  --iea-sidebar-active: rgba(37, 99, 235, 0.16);
+  --iea-sidebar-rail-active: rgba(37, 99, 235, 0.2);
+  --iea-sidebar-text: var(--iea-shell-muted);
+  --iea-sidebar-text-active: var(--iea-shell-accent-text);
+  --iea-sidebar-tree: rgba(255, 255, 255, 0.08);
+  --iea-sidebar-logo-bg: var(--iea-shell-accent);
+  --iea-badge-mint-bg: var(--iea-shell-accent-soft);
+  --iea-badge-mint-text: var(--iea-shell-accent-text);
+  --iea-badge-peach-bg: var(--iea-shell-danger-bg);
+  --iea-badge-peach-text: var(--iea-shell-danger-text);
+  --iea-text-primary: var(--iea-shell-text);
+  --iea-text-secondary: var(--iea-shell-muted);
+  --iea-text-muted: var(--iea-shell-subtle);
+  --iea-text-dim: #52525b;
+  --iea-accent-primary: var(--iea-shell-accent);
+  --iea-accent-primary-hover: var(--iea-shell-accent-hover);
+  --iea-accent-primary-soft: rgba(37, 99, 235, 0.16);
+  --iea-accent-primary-border: rgba(37, 99, 235, 0.32);
+  --iea-accent-on-primary: #ffffff;
+  --iea-profit: var(--iea-shell-success);
+  --iea-profit-solid: var(--iea-shell-success);
+  --iea-profit-soft: var(--iea-shell-success-bg);
+  --iea-profit-border: var(--iea-shell-success-border);
+  --iea-danger: var(--iea-shell-danger);
+  --iea-danger-solid: var(--iea-shell-danger);
+  --iea-danger-soft: var(--iea-shell-danger-bg);
+  --iea-danger-border: var(--iea-shell-danger-border);
+  --iea-warning: #f59e0b;
+  --iea-warning-soft: var(--iea-shell-warning-bg);
+  --iea-warning-border: var(--iea-shell-warning-border);
+  --iea-info: var(--iea-shell-accent);
+  --iea-info-soft: var(--iea-shell-accent-soft);
+  --iea-info-border: rgba(37, 99, 235, 0.32);
+  --iea-chart-bg: var(--iea-shell-bg);
+  --iea-chart-toolbar-bg: var(--iea-shell-card);
+  --iea-chart-grid: rgba(255, 255, 255, 0.05);
+  --iea-chart-text: var(--iea-shell-muted);
+  --iea-chart-axis-border: var(--iea-shell-border);
+  --iea-chart-crosshair: #64748b;
+  --iea-chart-crosshair-label-bg: #121212;
+  --iea-tooltip-bg: #121212;
+  --iea-tooltip-border: var(--iea-shell-border-strong);
+  --iea-tooltip-text: var(--iea-shell-text);
+  --institutional-ea-bg: var(--iea-shell-bg);
+  --institutional-ea-card: var(--iea-shell-card);
+  --institutional-ea-surface: var(--iea-shell-card);
+  --institutional-ea-surface-secondary: var(--iea-shell-card-alt);
+  --institutional-ea-surface-tertiary: #141414;
+  --institutional-ea-surface-hover: #1c1c1c;
+  --institutional-ea-border: var(--iea-shell-border);
+  --institutional-ea-border-subtle: var(--iea-shell-border);
+  --institutional-ea-border-strong: var(--iea-shell-border-strong);
+  --institutional-ea-text: var(--iea-shell-text);
+  --institutional-ea-text-secondary: var(--iea-shell-muted);
+  --institutional-ea-text-muted: var(--iea-shell-subtle);
+  --institutional-ea-primary: var(--iea-shell-accent);
+  --institutional-ea-primary-hover: var(--iea-shell-accent-hover);
+  --institutional-ea-primary-active: var(--iea-shell-accent-hover);
+  --institutional-ea-primary-soft: var(--iea-shell-accent-soft);
+  --institutional-ea-profit: var(--iea-shell-success);
+  --institutional-ea-profit-soft: var(--iea-shell-success-bg);
+  --institutional-ea-loss: var(--iea-shell-danger);
+  --institutional-ea-loss-soft: var(--iea-shell-danger-bg);
+  --institutional-ea-error: var(--iea-shell-danger);
+  --institutional-ea-error-soft: var(--iea-shell-danger-bg);
+  --institutional-ea-warning: #f59e0b;
+  --institutional-ea-warning-soft: var(--iea-shell-warning-bg);
+  --institutional-ea-info: var(--iea-shell-accent);
+  --institutional-ea-info-soft: var(--iea-shell-accent-soft);
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: #333333;
+  --scrollbar-thumb-hover: #525252;
+  --overlay-bg: rgba(0, 0, 0, 0.78);
+}
+
+html.light,
+html[data-theme="light"] {
+  color-scheme: light;
+  --iea-bg-canvas: var(--iea-shell-bg);
+  --iea-bg-titlebar: var(--iea-shell-header-bg);
+  --iea-surface-panel: var(--iea-shell-bg);
+  --iea-surface-panel-grad: none;
+  --iea-surface-card: var(--iea-shell-card);
+  --iea-surface-card-alt: var(--iea-shell-card-alt);
+  --iea-surface-inset: var(--iea-shell-input-bg);
+  --iea-surface-elevated: var(--iea-shell-card-alt);
+  --iea-surface-active: #e4e4e7;
+  --iea-card-shadow: none;
+  --iea-hover-bg: rgba(9, 9, 11, 0.04);
+  --iea-table-header: var(--iea-shell-card-alt);
+  --iea-table-row-hover: var(--iea-shell-card-alt);
+  --iea-table-row-stripe: rgba(9, 9, 11, 0.02);
+  --iea-border-subtle: var(--iea-shell-border);
+  --iea-border-default: var(--iea-shell-border);
+  --iea-border-strong: var(--iea-shell-border-strong);
+  --iea-border-divider: var(--iea-shell-border);
+  --iea-sidebar-bg: var(--iea-shell-header-bg);
+  --iea-sidebar-rail-bg: var(--iea-shell-header-bg);
+  --iea-sidebar-border: var(--iea-shell-border);
+  --iea-sidebar-active: var(--iea-shell-accent-soft);
+  --iea-sidebar-rail-active: var(--iea-shell-accent-soft);
+  --iea-sidebar-text: var(--iea-shell-muted);
+  --iea-sidebar-text-active: var(--iea-shell-accent-text);
+  --iea-sidebar-tree: rgba(9, 9, 11, 0.1);
+  --iea-sidebar-logo-bg: var(--iea-shell-accent);
+  --iea-badge-mint-bg: var(--iea-shell-accent-soft);
+  --iea-badge-mint-text: var(--iea-shell-accent-text);
+  --iea-badge-peach-bg: var(--iea-shell-danger-bg);
+  --iea-badge-peach-text: var(--iea-shell-danger-text);
+  --iea-text-primary: var(--iea-shell-text);
+  --iea-text-secondary: var(--iea-shell-muted);
+  --iea-text-muted: var(--iea-shell-subtle);
+  --iea-text-dim: #a1a1aa;
+  --iea-accent-primary: var(--iea-shell-accent);
+  --iea-accent-primary-hover: var(--iea-shell-accent-hover);
+  --iea-accent-primary-soft: var(--iea-shell-accent-soft);
+  --iea-accent-primary-border: rgba(37, 99, 235, 0.24);
+  --iea-accent-on-primary: #ffffff;
+  --iea-profit: var(--iea-shell-success);
+  --iea-profit-solid: var(--iea-shell-success);
+  --iea-profit-soft: var(--iea-shell-success-bg);
+  --iea-profit-border: var(--iea-shell-success-border);
+  --iea-danger: var(--iea-shell-danger);
+  --iea-danger-solid: var(--iea-shell-danger);
+  --iea-danger-soft: var(--iea-shell-danger-bg);
+  --iea-danger-border: var(--iea-shell-danger-border);
+  --iea-warning: #92400e;
+  --iea-warning-soft: var(--iea-shell-warning-bg);
+  --iea-warning-border: var(--iea-shell-warning-border);
+  --iea-info: var(--iea-shell-accent);
+  --iea-info-soft: var(--iea-shell-accent-soft);
+  --iea-info-border: rgba(37, 99, 235, 0.24);
+  --iea-chart-bg: var(--iea-shell-card);
+  --iea-chart-toolbar-bg: var(--iea-shell-card-alt);
+  --iea-chart-grid: rgba(9, 9, 11, 0.08);
+  --iea-chart-text: var(--iea-shell-muted);
+  --iea-chart-axis-border: var(--iea-shell-border);
+  --iea-chart-crosshair: #71717a;
+  --iea-chart-crosshair-label-bg: #27272a;
+  --iea-tooltip-bg: var(--iea-shell-card);
+  --iea-tooltip-border: var(--iea-shell-border-strong);
+  --iea-tooltip-text: var(--iea-shell-text);
+  --institutional-ea-bg: var(--iea-shell-bg);
+  --institutional-ea-card: var(--iea-shell-card);
+  --institutional-ea-surface: var(--iea-shell-card-alt);
+  --institutional-ea-surface-secondary: var(--iea-shell-card-alt);
+  --institutional-ea-surface-tertiary: #e4e4e7;
+  --institutional-ea-surface-hover: #e4e4e7;
+  --institutional-ea-border: var(--iea-shell-border);
+  --institutional-ea-border-subtle: var(--iea-shell-border);
+  --institutional-ea-border-strong: var(--iea-shell-border-strong);
+  --institutional-ea-text: var(--iea-shell-text);
+  --institutional-ea-text-secondary: var(--iea-shell-muted);
+  --institutional-ea-text-muted: var(--iea-shell-subtle);
+  --institutional-ea-primary: var(--iea-shell-accent);
+  --institutional-ea-primary-hover: var(--iea-shell-accent-hover);
+  --institutional-ea-primary-active: var(--iea-shell-accent-hover);
+  --institutional-ea-primary-soft: var(--iea-shell-accent-soft);
+  --institutional-ea-profit: var(--iea-shell-success);
+  --institutional-ea-profit-soft: var(--iea-shell-success-bg);
+  --institutional-ea-loss: var(--iea-shell-danger);
+  --institutional-ea-loss-soft: var(--iea-shell-danger-bg);
+  --institutional-ea-error: var(--iea-shell-danger);
+  --institutional-ea-error-soft: var(--iea-shell-danger-bg);
+  --institutional-ea-warning: #92400e;
+  --institutional-ea-warning-soft: var(--iea-shell-warning-bg);
+  --institutional-ea-info: var(--iea-shell-accent);
+  --institutional-ea-info-soft: var(--iea-shell-accent-soft);
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: #d4d4d8;
+  --scrollbar-thumb-hover: #a1a1aa;
+  --overlay-bg: rgba(9, 9, 11, 0.45);
+}
+
+/* The dashboard's legacy fixed-neutral utilities must follow the active palette.
+   Semantic status colours (profit, loss, warning and primary actions) are untouched. */
+body.iea-mode-dashboard #root,
+body[data-iea-route="dashboard"] #root {
+  min-height: 100vh;
+  background: var(--iea-shell-bg);
+  color: var(--iea-shell-text);
+}
+
+body.iea-mode-dashboard #root [class~="bg-[#0A0A0C]"],
+body[data-iea-route="dashboard"] #root [class~="bg-[#0A0A0C]"] {
+  background-color: var(--iea-shell-card) !important;
+}
+
+body.iea-mode-dashboard #root [class~="bg-[#0A0A0C]/95"],
+body[data-iea-route="dashboard"] #root [class~="bg-[#0A0A0C]/95"] {
+  background-color: var(--iea-shell-card) !important;
+}
+
+body.iea-mode-dashboard #root [class~="bg-[#0D0E11]"],
+body[data-iea-route="dashboard"] #root [class~="bg-[#0D0E11]"] {
+  background-color: var(--iea-shell-card-alt) !important;
+}
+
+body.iea-mode-dashboard #root [class~="bg-[#111216]"],
+body[data-iea-route="dashboard"] #root [class~="bg-[#111216]"] {
+  background-color: var(--iea-shell-card-alt) !important;
+}
+
+body.iea-mode-dashboard #root [class~="bg-[#16181D]"],
+body[data-iea-route="dashboard"] #root [class~="bg-[#16181D]"] {
+  background-color: var(--iea-shell-card-alt) !important;
+}
+
+body.iea-mode-dashboard #root [class~="bg-black"],
+body[data-iea-route="dashboard"] #root [class~="bg-black"] {
+  background-color: var(--iea-shell-bg) !important;
+}
+
+body.iea-mode-dashboard #root [class~="bg-white"],
+body[data-iea-route="dashboard"] #root [class~="bg-white"] {
+  background-color: var(--iea-shell-card) !important;
+}
+
+body.iea-mode-dashboard #root [class~="text-[#6B7280]"],
+body[data-iea-route="dashboard"] #root [class~="text-[#6B7280]"] {
+  color: var(--iea-shell-subtle) !important;
+}
+
+body.iea-mode-dashboard #root [class~="text-[#9CA3AF]"],
+body[data-iea-route="dashboard"] #root [class~="text-[#9CA3AF]"],
+body.iea-mode-dashboard #root [class~="text-[#D1D5DB]"],
+body[data-iea-route="dashboard"] #root [class~="text-[#D1D5DB]"] {
+  color: var(--iea-shell-muted) !important;
+}
+
+body.iea-mode-dashboard #root [class~="text-[#E5E7EB]"],
+body[data-iea-route="dashboard"] #root [class~="text-[#E5E7EB]"],
+body.iea-mode-dashboard #root [class~="text-[#F3F4F6]"],
+body[data-iea-route="dashboard"] #root [class~="text-[#F3F4F6]"] {
+  color: var(--iea-shell-text) !important;
+}
+
+body.iea-mode-dashboard #root [class~="border-white/10"],
+body[data-iea-route="dashboard"] #root [class~="border-white/10"],
+body.iea-mode-dashboard #root [class~="border-white/15"],
+body[data-iea-route="dashboard"] #root [class~="border-white/15"],
+body.iea-mode-dashboard #root [class~="border-white/[0.06]"],
+body[data-iea-route="dashboard"] #root [class~="border-white/[0.06]"],
+body.iea-mode-dashboard #root [class~="border-white/[0.07]"],
+body[data-iea-route="dashboard"] #root [class~="border-white/[0.07]"],
+body.iea-mode-dashboard #root [class~="border-white/[0.08]"],
+body[data-iea-route="dashboard"] #root [class~="border-white/[0.08]"] {
+  border-color: var(--iea-shell-border) !important;
+}
+
+body.iea-mode-dashboard #root [class~="bg-[#3B82F6]"],
+body[data-iea-route="dashboard"] #root [class~="bg-[#3B82F6]"] {
+  background-color: var(--iea-shell-accent) !important;
+}
+
+body.iea-mode-dashboard #root [class~="text-[#3B82F6]"],
+body[data-iea-route="dashboard"] #root [class~="text-[#3B82F6]"] {
+  color: var(--iea-shell-accent-text) !important;
+}
+
+body.iea-mode-dashboard #root input,
+body.iea-mode-dashboard #root select,
+body.iea-mode-dashboard #root textarea,
+body[data-iea-route="dashboard"] #root input,
+body[data-iea-route="dashboard"] #root select,
+body[data-iea-route="dashboard"] #root textarea {
+  color-scheme: inherit;
+}
+
+body.iea-mode-dashboard #root input::placeholder,
+body.iea-mode-dashboard #root textarea::placeholder,
+body[data-iea-route="dashboard"] #root input::placeholder,
+body[data-iea-route="dashboard"] #root textarea::placeholder {
+  color: var(--iea-shell-subtle);
+  opacity: 1;
+}
+
+/* Terminal workspace: retain the live panels, their state and all action handlers.
+   The chart and order ledger form the primary column; account/risk metrics
+   occupy the secondary rail. No palette or trading semantics are overridden. */
+.iea-terminal-workspace { min-width: 0; }
+.iea-terminal-workspace [aria-label="Main Trading Chart Card"],
+.iea-terminal-workspace [aria-label="Open Positions and Pending Orders"] { min-width: 0; }
+.iea-terminal-workspace [aria-label="Open Positions and Pending Orders"] .iea-table { min-width: 640px; }
+.iea-terminal-workspace [aria-label="Terminal Top Status Bar"] { align-items: center; }
+.iea-terminal-workspace [aria-label="Engine and MT5 Controls"] { max-width: 100%; }
+.iea-terminal-workspace [aria-label="Account and Risk Key Performance Indicators"] { min-width: 0; }
+@media (min-width: 1280px) {
+  .iea-terminal-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 26%);
+    gap: 18px;
+    align-items: start;
+  }
+  .iea-terminal-workspace > * { margin: 0 !important; grid-column: 1 / -1; }
+  .iea-terminal-workspace > :has([aria-label="Account and Risk Key Performance Indicators"]) {
+    grid-column: 2; grid-row: span 2; align-self: stretch;
+  }
+  .iea-terminal-workspace > [aria-label="Main Trading Chart Card"],
+  .iea-terminal-workspace > [aria-label="Open Positions and Pending Orders"],
+  .iea-terminal-workspace > :has(> [aria-label="Open Positions and Pending Orders"]) {
+    grid-column: 1;
+  }
+  .iea-terminal-workspace [aria-label="Account and Risk Key Performance Indicators"] {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px;
+  }
+  .iea-terminal-workspace [aria-label="Account and Risk Key Performance Indicators"] > .iea-card { padding: 16px; }
+}
+@media (max-width: 767px) {
+  .iea-terminal-workspace { display: flex; flex-direction: column; gap: 12px; }
+  .iea-terminal-workspace > * { margin: 0 !important; min-width: 0; width: 100%; }
+  .iea-terminal-workspace [aria-label="Terminal Top Status Bar"] { gap: 8px; padding-bottom: 10px; }
+  .iea-terminal-workspace [aria-label="Engine and MT5 Controls"] { flex-wrap: wrap; gap: 6px; }
+  .iea-terminal-workspace [aria-label="Account and Risk Key Performance Indicators"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+  }
+  .iea-terminal-workspace [aria-label="Account and Risk Key Performance Indicators"] > .iea-card { padding: 12px; }
+  .iea-terminal-workspace [aria-label="Main Trading Chart Card"] > .iea-card { padding: 10px; }
+  .iea-terminal-workspace [aria-label="Main Trading Chart Card"] .w-full.flex.flex-col { min-height: 340px; }
+  .iea-terminal-workspace [aria-label="Open Positions and Pending Orders"] { padding: 12px; }
+  nav[aria-label="Mobile Companion Navigation"] {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    height: calc(64px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -4px 18px rgba(0,0,0,.08);
+  }
+  nav[aria-label="Mobile Companion Navigation"] button { min-height: 48px; }
+  nav[aria-label="Mobile Companion Navigation"] button[aria-current="page"] { background: var(--iea-sidebar-active); border-radius: 12px; }
+}
+aside[data-testid="terminal-hover-sidebar"] {
+  transition: width 200ms ease, box-shadow 200ms ease;
+  will-change: width;
+}
+aside[data-testid="terminal-hover-sidebar"][data-expanded="true"] {
+  box-shadow: 8px 0 24px rgba(0,0,0,.12);
+}
+@media (prefers-reduced-motion: reduce) {
+  aside[data-testid="terminal-hover-sidebar"] { transition: none; will-change: auto; }
+}
+
+@media (min-width: 1280px) { .iea-terminal-workspace { grid-auto-flow: row dense; } }
+
+/* Floating companion dock. Existing theme tokens keep both modes in sync. */
+@media (max-width: 767px) {
+  nav.iea-mobile-dock {
+    --dock-surface: var(--iea-surface-card);
+    --dock-ink: var(--iea-text-primary);
+    --dock-muted: var(--iea-text-secondary);
+    --dock-accent: var(--iea-accent-primary);
+    position: fixed; z-index: 40; left: 50%; right: auto;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    width: calc(100% - 32px); max-width: 520px; height: 66px;
+    display: grid; grid-template-columns: repeat(5,minmax(0,1fr));
+    align-items: center; padding: 0 12px; border: 1px solid var(--iea-border-subtle);
+    border-radius: 999px; background: var(--dock-surface);
+    box-shadow: 0 6px 22px rgba(0,0,0,.16);
+    isolation: isolate;
+  }
+  nav.iea-mobile-dock::before {
+    content: ""; position: absolute; top: -9px; left: 50%;
+    transform: translateX(-50%); width: 76px; height: 34px;
+    border-radius: 50% 50% 0 0; background: var(--dock-surface);
+    z-index: -1; pointer-events: none;
+  }
+  nav.iea-mobile-dock .iea-dock-item {
+    position: relative; display: flex; align-items: center; justify-content: center;
+    min-height: 48px; border: 0; border-radius: 999px;
+    color: var(--dock-muted); background: transparent; cursor: pointer;
+  }
+  nav.iea-mobile-dock .iea-dock-icon { width: 23px; height: 23px; }
+  nav.iea-mobile-dock .iea-dock-item[aria-current="page"] { color: var(--dock-ink); background: transparent; }
+  nav.iea-mobile-dock .iea-dock-dot {
+    position: absolute; bottom: 0; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--dock-accent); opacity: 0;
+  }
+  nav.iea-mobile-dock .iea-dock-item[aria-current="page"] .iea-dock-dot { opacity: 1; }
+  nav.iea-mobile-dock .iea-dock-center {
+    justify-self: center; display: grid; place-items: center;
+    width: 50px; height: 50px; border: 2px solid var(--dock-accent);
+    border-radius: 50%; color: var(--dock-accent); background: var(--dock-surface);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--dock-accent) 35%, transparent);
+    cursor: pointer; transition: transform 160ms ease;
+  }
+  html[data-theme="light"] nav.iea-mobile-dock .iea-dock-center,
+  html.light nav.iea-mobile-dock .iea-dock-center { background: var(--dock-accent); color: white; }
+  nav.iea-mobile-dock button:focus-visible { outline: 2px solid var(--dock-accent); outline-offset: 2px; }
+  .iea-dock-overlay { position: fixed; inset: 0; z-index: 45; }
+  .iea-dock-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; background: rgba(0,0,0,.25); border: 0; }
+  .iea-dock-menu {
+    position: absolute; bottom: calc(94px + env(safe-area-inset-bottom, 0px));
+    left: 50%; transform: translateX(-50%); width: calc(100% - 40px); max-width: 420px;
+    max-height: 60vh; overflow-y: auto; padding: 12px; border-radius: 20px;
+    border: 1px solid var(--iea-border-subtle); background: var(--iea-surface-card);
+    color: var(--iea-text-primary); box-shadow: 0 8px 28px rgba(0,0,0,.2);
+  }
+  .iea-dock-menu-title { padding: 8px 12px; font-weight: 600; }
+  .iea-dock-menu button { display: block; width: 100%; min-height: 44px; text-align: left; padding: 8px 12px; border-radius: 10px; }
+  .iea-dock-menu button[aria-current="page"] { background: var(--iea-sidebar-active); color: var(--iea-accent-primary); }
+  .iea-main-panel main { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  nav.iea-mobile-dock .iea-dock-center { transition: none; }
+}
+
+/* Responsive workspace: no bottom navigation; the existing menu and sidebar
+   remain the navigation entry points. Keep trading controls and data intact. */
+body.iea-mode-dashboard nav[aria-label="Mobile Companion Navigation"],
+body[data-iea-route="dashboard"] nav[aria-label="Mobile Companion Navigation"],
+.iea-dock-overlay { display: none !important; }
+.iea-terminal-workspace, .iea-terminal-workspace > *,
+.iea-terminal-workspace .iea-card { min-width: 0; box-sizing: border-box; }
+.iea-terminal-workspace { width: 100%; }
+.iea-terminal-workspace [aria-label="Terminal Top Status Bar"] { flex-wrap: wrap; }
+.iea-terminal-workspace [aria-label="Engine and MT5 Controls"] { flex-wrap: wrap; flex-shrink: 1; }
+.iea-terminal-workspace [aria-label="Open Positions and Pending Orders"] { max-width: 100%; }
+.iea-terminal-workspace [aria-label="Account and Risk Key Performance Indicators"] {
+  display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px;
+}
+.iea-terminal-workspace [aria-label="Account and Risk Key Performance Indicators"] > .iea-card { min-width: 0; }
+@media (min-width: 1280px) {
+  .iea-terminal-workspace { grid-auto-flow: row; gap: 16px; }
+  .iea-terminal-workspace [aria-label="Account and Risk Key Performance Indicators"] {
+    grid-template-columns: minmax(0,1fr); gap: 12px;
+  }
+}
+@media (min-width: 768px) and (max-width: 1279px) {
+  .iea-terminal-workspace [aria-label="Account and Risk Key Performance Indicators"] {
+    grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px;
+  }
+}
+@media (max-width: 767px) {
+  /* The shell menu is fixed at the top left. Reserve a touch target above
+     the scrollable workspace instead of overlaying its controls. */
+  body.iea-mode-dashboard .iea-main-panel > main,
+  body[data-iea-route="dashboard"] .iea-main-panel > main {
+    padding: calc(64px + env(safe-area-inset-top, 0px)) 12px max(16px,env(safe-area-inset-bottom, 0px));
+  }
+  .iea-terminal-workspace { gap: 12px; }
+  .iea-terminal-workspace [aria-label="Account and Risk Key Performance Indicators"] {
+    grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px;
+  }
+  .iea-terminal-workspace [aria-label="Account and Risk Key Performance Indicators"] > .iea-card { padding: 12px; }
+  .iea-terminal-workspace [aria-label="Main Trading Chart Card"] > .iea-card { padding: 10px; }
+  .iea-terminal-workspace [aria-label="Main Trading Chart Card"] .w-full.flex.flex-col { min-height: 320px; }
+  .iea-terminal-workspace [aria-label="Open Positions and Pending Orders"] { overflow-x: auto; }
+  .iea-terminal-workspace [aria-label="Engine and MT5 Controls"] { width: 100%; gap: 6px; }
+}
+@media (max-width: 420px) {
+  .iea-terminal-workspace [aria-label="Account and Risk Key Performance Indicators"] { grid-template-columns: minmax(0,1fr); }
+}
+
+@media (max-width: 1023px) {
+  body.iea-mode-dashboard .iea-main-panel > main,
+  body[data-iea-route="dashboard"] .iea-main-panel > main {
+    padding: calc(64px + env(safe-area-inset-top, 0px)) 16px max(16px, env(safe-area-inset-bottom, 0px)) !important;
+    scroll-padding-bottom: 16px !important;
+  }
+}
+@media (max-width: 480px) {
+  body.iea-mode-dashboard .iea-main-panel > main,
+  body[data-iea-route="dashboard"] .iea-main-panel > main { padding-left: 10px !important; padding-right: 10px !important; }
+}
+
+/* Keep status indicators out of the trading workspace. Engine actions remain
+   in the adjacent controls; connection and engine details remain in Operations. */
+.iea-terminal-workspace .iea-dashboard-status-badges { display: none !important; }
+@media (max-width: 1023px) {
+  /* These controls remain mounted for the dashboard menu's accessible actions. */
+  .iea-terminal-workspace [aria-label="Terminal Top Status Bar"] [title="Live Terminal Clock"],
+  .iea-terminal-workspace [aria-label="Terminal Top Status Bar"] [aria-label="Bot Engine & Operations Centre"],
+  .iea-terminal-workspace [aria-label="Terminal Top Status Bar"] [aria-label="Open Alert & Notification Centre"],
+  .iea-terminal-workspace [aria-label="Terminal Top Status Bar"] [aria-label="Toggle color theme"] { display: none !important; }
+  .iea-terminal-workspace [aria-label="Terminal Top Status Bar"] { justify-content: flex-end; }
+  .iea-terminal-workspace [aria-label="Engine and MT5 Controls"] { justify-content: flex-start; }
+}
+
+/* Dashboard header and action row: retain the live engine state and handlers. */
+.iea-terminal-workspace [aria-label="Terminal Top Status Bar"] {
+  display: flex; flex-direction: column; align-items: stretch; gap: 12px;
+}
+.iea-dashboard-header-status {
+  display: flex; align-items: center; gap: 8px; min-height: 44px;
+  color: var(--iea-text-primary, inherit); font-weight: 600;
+}
+.iea-dashboard-status-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.iea-terminal-workspace [aria-label="Engine and MT5 Controls"] {
+  display: flex; flex-wrap: wrap; gap: 8px; width: 100%; align-items: center;
+}
+@media (max-width: 1023px) {
+  .iea-dashboard-menu-toggle { left: auto !important; right: max(12px, env(safe-area-inset-right, 0px)); }
+  .iea-dashboard-menu-panel { left: auto !important; right: 0 !important; }
+}
+
+@media (max-width: 1023px) {
+  body.iea-mode-dashboard .iea-main-panel > main,
+  body[data-iea-route="dashboard"] .iea-main-panel > main {
+    padding-top: max(12px, env(safe-area-inset-top, 0px)) !important;
+  }
+  .iea-terminal-workspace .iea-dashboard-header-status { padding-right: 52px; }
+}
+
+/* Mobile dashboard header: left menu, right bot status. */
+@media (max-width: 1023px) {
+ .iea-dashboard-menu-toggle { left: max(12px, env(safe-area-inset-left, 0px)) !important; right: auto !important; }
+ .iea-dashboard-menu-panel { left: 0 !important; right: auto !important; }
+ .iea-terminal-workspace .iea-dashboard-header-status { justify-content: flex-end; padding: 0 0 0 52px; }
+ .iea-terminal-workspace [aria-label="Engine and MT5 Controls"] { display: flex; flex-wrap: wrap; gap: 8px; }
+ .iea-terminal-workspace [aria-label="Engine and MT5 Controls"] button { min-height: 44px; }
+}
+
+/* KPI summary: four equal desktop cards, two columns on small screens. */
+section[aria-label="Account and Risk Key Performance Indicators"] { grid-template-columns: repeat(2,minmax(0,1fr)); }
+@media (min-width: 1024px) {
+  section[aria-label="Account and Risk Key Performance Indicators"] { grid-template-columns: repeat(4,minmax(0,1fr)); }
+}
+.iea-help-nav { width:100%; min-height:40px; border-radius:11px; color:var(--iea-text-secondary, inherit); text-align:center; }
+.iea-help-nav:hover { background:var(--iea-hover-bg, rgba(128,128,128,.15)); }
+[data-testid="short-form-glossary"] { display:none !important; }
+#iea-help-glossary { width:min(640px, 92vw); max-height:85vh; overflow:auto; border:1px solid #64748b; border-radius:16px; padding:24px; background:Canvas; color:CanvasText; }
+#iea-help-glossary::backdrop { background:rgba(0,0,0,.65); }
+#iea-help-glossary h2 { display:inline-block; font-size:1.25rem; font-weight:700; }
+#iea-help-glossary button { float:right; border:1px solid currentColor; border-radius:8px; padding:5px 12px; }
+#iea-help-glossary input { display:block; width:100%; border:1px solid #64748b; border-radius:8px; padding:10px; margin:16px 0; background:Canvas; color:CanvasText; }
+.iea-glossary-list { display:grid; gap:8px; }
+.iea-glossary-term { display:grid; grid-template-columns:minmax(70px,1fr) 3fr; gap:12px; padding:8px; border-bottom:1px solid #64748b55; }
+#iea-display-settings h3 { font-weight:700; }
+#iea-display-settings p { font-size:.8rem; opacity:.8; }
+.iea-pref-row { display:flex; align-items:center; gap:10px; padding:8px 0; cursor:pointer; }
+#iea-display-settings button { border:1px solid #64748b; padding:6px 12px; border-radius:8px; }
+.iea-compact section[aria-label="Account and Risk Key Performance Indicators"] { gap:8px; }
+.iea-compact section[aria-label="Account and Risk Key Performance Indicators"] .iea-card { padding:12px; }
+.iea-reduced-motion *, .iea-reduced-motion *::before, .iea-reduced-motion *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+
+/* Terminal layout refresh: chart-first workspace, existing theme and actions.
+   Scope to the dashboard; never change order execution or risk state. */
+.iea-terminal-workspace { display:flex; flex-direction:column; gap:12px; }
+.iea-terminal-workspace > * { min-width:0; }
+.iea-terminal-workspace [aria-label="Terminal Top Status Bar"] {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;
+  gap:10px; padding:12px; border:1px solid var(--iea-border-subtle);
+  border-radius:14px; background:var(--iea-surface-card);
+}
+.iea-terminal-workspace [aria-label="Engine and MT5 Controls"] {
+  grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:8px; width:100%;
+}
+.iea-terminal-workspace [aria-label="Account and Risk Key Performance Indicators"] {
+  gap:12px; align-items:stretch;
+}
+.iea-terminal-workspace [aria-label="Account and Risk Key Performance Indicators"] > .iea-card {
+  min-width:0; border-radius:14px; padding:14px;
+}
+.iea-terminal-workspace [aria-label="Main Trading Chart Card"] { min-width:0; }
+.iea-terminal-workspace [aria-label="Main Trading Chart Card"] > .iea-card {
+  padding:12px; border-radius:16px; min-width:0;
+}
+.iea-terminal-workspace [aria-label="Open Positions and Pending Orders"] {
+  padding:14px; border-radius:16px; min-width:0;
+}
+.iea-terminal-workspace [aria-label="Open Positions and Pending Orders"] .iea-table {
+  min-width:680px;
+}
+@media (min-width:1024px) {
+  .iea-terminal-workspace { gap:16px; }
+  .iea-terminal-workspace [aria-label="Terminal Top Status Bar"] {
+    grid-template-columns:minmax(0,1fr) auto; padding:12px 16px;
+  }
+  .iea-terminal-workspace [aria-label="Engine and MT5 Controls"] { grid-column:2; grid-row:1; width:auto; justify-content:flex-end; }
+  .iea-terminal-workspace [aria-label="Account and Risk Key Performance Indicators"] { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .iea-terminal-workspace [aria-label="Main Trading Chart Card"] > .iea-card { padding:16px; }
+}
+@media (max-width:1023px) {
+  .iea-terminal-workspace [aria-label="Terminal Top Status Bar"] { grid-template-columns:minmax(0,1fr); padding:10px; }
+  .iea-terminal-workspace .iea-dashboard-header-status { justify-content:flex-end; }
+  .iea-terminal-workspace [aria-label="Engine and MT5 Controls"] { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .iea-terminal-workspace [aria-label="Engine and MT5 Controls"] > div { min-width:0; }
+  .iea-terminal-workspace [aria-label="Engine and MT5 Controls"] button { min-height:44px; }
+  .iea-terminal-workspace [aria-label="Account and Risk Key Performance Indicators"] { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .iea-terminal-workspace [aria-label="Account and Risk Key Performance Indicators"] > .iea-card { padding:10px; }
+  .iea-terminal-workspace [aria-label="Main Trading Chart Card"] > .iea-card { padding:8px; }
+  .iea-terminal-workspace [aria-label="Open Positions and Pending Orders"] { padding:10px; overflow-x:auto; }
+}
+@media (max-width:360px) {
+  .iea-terminal-workspace [aria-label="Account and Risk Key Performance Indicators"] { grid-template-columns:minmax(0,1fr); }
+}
+
+/* Keep the chart the primary workspace, with the order ledger directly below.
+   Preserve all chart tools, table columns and existing theme tokens. */
+.iea-terminal-workspace [aria-label="Main Trading Chart Card"] > .iea-card {
+  display:flex; flex-direction:column; overflow:hidden;
+}
+.iea-terminal-workspace [aria-label="Main Trading Chart Card"] .w-full.flex.flex-col {
+  min-width:0;
+}
+.iea-terminal-workspace [aria-label="Open Positions and Pending Orders"] {
+  max-width:100%; overflow-x:auto;
+}
+.iea-terminal-workspace [aria-label="Open Positions and Pending Orders"] .iea-table {
+  border-collapse:separate; border-spacing:0;
+}
+@media (min-width:1024px) {
+  .iea-terminal-workspace [aria-label="Main Trading Chart Card"] > .iea-card > div {
+    min-height:0;
+  }
+  .iea-terminal-workspace [aria-label="Main Trading Chart Card"] .w-full.flex.flex-col {
+    height:clamp(460px,60vh,760px) !important;
+  }
+  .iea-terminal-workspace [aria-label="Account and Risk Key Performance Indicators"] > .iea-card {
+    min-height:112px;
+  }
+}
+@media (max-width:767px) {
+  .iea-terminal-workspace [aria-label="Main Trading Chart Card"] .w-full.flex.flex-col {
+    height:clamp(320px,55vh,520px) !important;
+  }
+  .iea-terminal-workspace [aria-label="Account and Risk Key Performance Indicators"] > .iea-card {
+    padding:10px; min-width:0; overflow-wrap:anywhere;
+  }
+  .iea-terminal-workspace [aria-label="Engine and MT5 Controls"] > div > button,
+  .iea-terminal-workspace [aria-label="Engine and MT5 Controls"] > button {
+    min-height:44px;
+  }
+}
